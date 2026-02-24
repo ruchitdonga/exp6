@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>root@portfolio:~</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Matrix Background -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"></div>
+
+    <div class="container">
+
+        <!-- Header / Nav -->
+        <header class="header">
+            <div style="font-weight: bold; color: var(--text-color);">root@portfolio:~#</div>
+            <nav class="nav">
+                <a href="#about" class="nav-item">about.sh</a>
+                <a href="#tech" class="nav-item">stack.json</a>
+                <a href="#projects" class="nav-item">projects.bin</a>
+                <a href="#experience" class="nav-item">history.log</a>
+                <a href="mailto:{{ cv.email }}" class="nav-item">email.exe</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="about">
+            <div class="ascii-art">
+                _____ _ _ _____ _ _ _____ _______ _____ ____ _ _ ____
+                | __ \| | | |/ ____|| | | ||_ _||__ __| | __ \ / __ \ | \ | | / __ \
+                | |__) | | | | | | |__| | | | | | | | | | | | || \| || | | | ______
+                | _ /| | | | | | __ | | | | | | | | | | | || . ` || | | | |______|
+                | | \ \| |__| | |____ | | | | _| |_ | | | |__| | |__| || |\ || |__| |
+                |_| \_\\____/ \_____||_| |_||_____| |_| |_____/ \____/ |_| \_| \____/
+            </div>
+
+            <div class="command-line">
+                <span class="prompt">root@portfolio:~$</span> ./whoami --verbose
+            </div>
+
+            <div class="hero-content">
+                <h1 class="typing-text">{{ cv.name }}</h1>
+                <div class="comment"># {{ cv.title }}</div>
+                <div class="comment"># {{ cv.summary }}</div>
+                <br>
+                <div>
+                    <span class="prompt">root@portfolio:~$</span> echo $CORE_STRENGTHS
+                    <br>
+                    <span style="color: var(--dim-text)">[</span>
+                    {% for strength in cv.strengths[:4] %}
+                    "{{ strength }}"{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                    <span style="color: var(--dim-text)">]</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section id="tech">
+            <div class="command-line">
+                <span class="prompt">root@portfolio:~$</span> tree skills/ --depth=2
+            </div>
+
+            <div class="skill-container">
+                {% for category, skills in cv.skills.items() %}
+                <div class="skill-category">
+                    <div class="skill-title">├── {{ category }}/</div>
+                    <div class="skill-list">
+                        {% for skill in skills %}
+                        &nbsp;&nbsp;&nbsp;└── {{ skill }}<br>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <div class="command-line">
+                <span class="prompt">root@portfolio:~$</span> grep -r "featured" projects/
+            </div>
+
+            <div class="projects-grid">
+                {% for project in cv.projects %}
+                <div class="project-item">
+                    <div class="project-name">./{{ project.name | replace(" ", "_") | lower }}.sh</div>
+                    <div class="comment"># {{ project.description[0] }}</div>
+                    <div class="project-tech">dependencies: {{ project.tech | join(", ") }}</div>
+                    <a href="#"
+                        style="font-size: 0.8rem; margin-top: 15px; display: inline-block; border: 1px solid var(--text-color); padding: 5px 10px;">[EXECUTE]</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience">
+            <div class="command-line">
+                <span class="prompt">root@portfolio:~$</span> cat history.log | tail -n 5
+            </div>
+
+            {% for job in cv.experience %}
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-role">{{ job.role }}</span>
+                    <span class="exp-date">{{ job.duration }}</span>
+                </div>
+                <span class="exp-company">@ {{ job.company }}</span>
+                <ul style="list-style: none; padding-left: 1rem; color: var(--dim-text); margin-top: 0.5rem;">
+                    {% for detail in job.details %}
+                    <li>> {{ detail }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- Footer -->
+        <footer
+            style="margin-top: 4rem; border-top: 1px solid #333; padding-top: 2rem; color: #555; font-size: 0.8rem; text-align: center;">
+            <span class="prompt">system@portfolio:~$</span> shutdown -h now<br>
+            System waiting for input... <span class="typing-cursor"></span>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

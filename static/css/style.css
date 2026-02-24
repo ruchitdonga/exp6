@@ -1,0 +1,368 @@
+:root {
+    --bg-color: #000000;
+    --text-color: #0f0;
+    --dim-text: #008f00;
+    --highlight: #ccffcc;
+    --font-mono: 'Fira Code', 'Courier New', Courier, monospace;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+    /* Hide default cursor */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    line-height: 1.5;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+    font-size: 16px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+/* Custom Cursor (Main) */
+#custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background-color: var(--text-color);
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    /* Centered */
+    box-shadow: 0 0 10px var(--text-color);
+}
+
+/* Cursor Trail (Ghost) */
+.cursor-trail {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: rgba(0, 255, 0, 0.4);
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: screen;
+    transform: translate(-50%, -50%);
+    border-radius: 2px;
+}
+
+/* Phantom Cursor (The Double) */
+.cursor-phantom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--dim-text);
+    /* Outlined */
+    background: transparent;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, border-color 0.2s;
+}
+
+/* Click Burst Animation */
+.click-burst {
+    position: fixed;
+    border: 2px solid var(--text-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: burst 0.5s ease-out forwards;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+@keyframes burst {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+        border-width: 2px;
+    }
+
+    100% {
+        width: 60px;
+        height: 60px;
+        opacity: 0;
+        border-width: 0;
+    }
+}
+
+
+/* Selection Style */
+::selection {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+/* Matrix Background Canvas */
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    opacity: 0.12;
+}
+
+/* CRT Scanline Effect Overlay */
+body::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 1000;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-left: 1px solid var(--dim-text);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dim-text);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-color);
+}
+
+/* Layout - Full Width but Centered Content */
+.container {
+    width: 95%;
+    max-width: 1600px;
+    margin: 2rem auto;
+    background: rgba(0, 0, 0, 0.85);
+    /* Readability */
+    padding: 2rem;
+    border: 1px solid var(--dim-text);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.05);
+}
+
+/* Typography & Links */
+a {
+    color: var(--text-color);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: 0.2s;
+    cursor: none;
+    /* Inherit none */
+    position: relative;
+    display: inline-block;
+}
+
+/* Link Glitch Hover Effect */
+a:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    text-decoration: none;
+    box-shadow: 2px 2px 0px var(--highlight);
+    transform: translate(-1px, -1px);
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+/* Navigation */
+.header {
+    margin-bottom: 2rem;
+    border-bottom: 2px dashed var(--dim-text);
+    padding-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav {
+    display: flex;
+    gap: 2rem;
+    font-size: 1.1rem;
+}
+
+.nav-item::before {
+    content: "./";
+    color: var(--dim-text);
+}
+
+/* Sections */
+section {
+    margin-bottom: 4rem;
+}
+
+.command-line {
+    color: var(--highlight);
+    margin-bottom: 1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    width: 100%;
+}
+
+.prompt {
+    color: #008f00;
+    margin-right: 15px;
+}
+
+/* Hero */
+.ascii-art {
+    white-space: pre;
+    font-size: 10px;
+    line-height: 10px;
+    color: var(--dim-text);
+    margin-bottom: 30px;
+    overflow-x: hidden;
+    opacity: 0.5;
+}
+
+.typing-cursor::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+    color: var(--text-color);
+    margin-left: 5px;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Skills */
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.skill-category {
+    border: 1px solid var(--dim-text);
+    padding: 1rem;
+}
+
+.skill-title {
+    color: var(--highlight);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--dim-text);
+    padding-bottom: 0.5rem;
+}
+
+/* Projects */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.project-item {
+    border: 1px solid var(--dim-text);
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: rgba(0, 20, 0, 0.3);
+}
+
+.project-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 6px 6px 0px var(--dim-text);
+    border-color: var(--text-color);
+    background: #000;
+    z-index: 10;
+}
+
+.project-name {
+    font-size: 1.4rem;
+    color: var(--highlight);
+    margin-bottom: 0.5rem;
+}
+
+.project-tech {
+    font-size: 0.9rem;
+    color: var(--dim-text);
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+}
+
+/* Experience */
+.exp-item {
+    margin-bottom: 2rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--dim-text);
+}
+
+.exp-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.exp-role {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.exp-date {
+    color: var(--dim-text);
+}
+
+/* Helper */
+.comment {
+    color: #005500;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+        padding: 1rem;
+        border: none;
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .ascii-art {
+        display: none;
+    }
+}
