@@ -6,8 +6,8 @@ app = Flask(__name__)
 cv_data = {
     "name": "RUCHIT DONGA",
     "title": "Backend Developer | Django • REST APIs • AI Integration",
-    "email": "your.email@example.com",
-    "linkedin": "https://linkedin.com/in/yourprofile",
+    "email": "ruchitdonga@gmail.com",
+    "linkedin": "www.linkedin.com/in/ruchit-donga",
     "github": "https://github.com/ruchitdonga",
     "location": "India",
     "summary": "Backend-focused software developer specializing in Django and REST API architecture with experience building AI-integrated systems. Strong emphasis on structured backend design, API contracts, and scalable service architecture. Experienced working in collaborative environments alongside frontend and ML engineers to deliver production-ready applications.",
